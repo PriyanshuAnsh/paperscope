@@ -4,6 +4,7 @@ files under the data dir (see `paperscope.paths`), so steps can be rerun or resu
 import argparse
 import datetime
 import logging
+from pathlib import Path
 
 import httpx
 
@@ -198,6 +199,35 @@ def cmd_ablation(args) -> None:
     print((d / "results" / "ablation.md").read_text())
 
 
+PARITY_TEXTS = [
+    "Represent this sentence for searching relevant passages: cheap long-context attention",
+    "Represent this sentence for searching relevant passages: graph neural networks for molecules",
+    "LoRA: Low-Rank Adaptation of Large Language Models. We freeze the pretrained weights.",
+    "Diffusion models generate images by iteratively denoising Gaussian noise.",
+    "x",
+]
+
+
+def cmd_export(args) -> None:
+    """ONNX models + tokenizers + parity files for the Java server, under serve/models."""
+    from sentence_transformers import CrossEncoder, SentenceTransformer
+
+    from paperscope.export import export_embedder, export_reranker, write_parity
+
+    out = data_dir() / "serve" / "models"
+    for name in args.models:
+        path = _model_path(name)
+        if name != "base" and not Path(path).exists():
+            print(f"skipping {name}: not trained")
+            continue
+        st = SentenceTransformer(path, device="cpu")
+        export_embedder(st, out / name)
+        write_parity(st, PARITY_TEXTS, out / name / "parity.json")
+        print(f"exported {name}")
+    export_reranker(CrossEncoder(RERANKER, device="cpu"), out / "reranker")
+    print("exported reranker")
+
+
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = argparse.ArgumentParser(prog="paperscope")
@@ -238,6 +268,9 @@ def main(argv: list[str] | None = None) -> None:
     e.set_defaults(func=cmd_embed)
     a = sub.add_parser("ablation", help="score every search variant on the test sets")
     a.set_defaults(func=cmd_ablation)
+    x = sub.add_parser("export", help="export ONNX models for the Java server")
+    x.add_argument("--models", nargs="+", default=["base", "ft-both"])
+    x.set_defaults(func=cmd_export)
     args = p.parse_args(argv)
     args.func(args)
 

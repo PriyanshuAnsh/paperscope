@@ -10,6 +10,9 @@ dependencies = [
     "httpx>=0.28",
     "matplotlib>=3.11.2",
     "numpy>=2.2",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "onnxscript>=0.7.2",
     "sentence-transformers>=6.3.0",
 ]
 
