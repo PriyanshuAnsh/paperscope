@@ -1,0 +1,195 @@
+{"query": "using spatial cues from hearing aid microphones to separate speech in reverberant rooms", "relevant_ids": ["2501.14610"]}
+{"query": "abstractive summarization for Bangla text", "relevant_ids": ["2501.15051"]}
+{"query": "small LLMs doing text-to-SQL with Monte Carlo tree search", "relevant_ids": ["2501.16607"]}
+{"query": "safe reinforcement learning for controlling a combustion engine on a test bench", "relevant_ids": ["2501.16613"]}
+{"query": "deploying and managing ML models on IoT edge devices for visual quality inspection", "relevant_ids": ["2501.17062"]}
+{"query": "which linguistic features make reading comprehension questions hard for every model size", "relevant_ids": ["2501.17569"]}
+{"query": "reward hacking in RLHF linked to energy in the LLM's final layer", "relevant_ids": ["2501.19358"]}
+{"query": "out-of-distribution detection for SE(3) pose trajectories with diffusion models", "relevant_ids": ["2502.16725"]}
+{"query": "inferring rewards from suboptimal and diverse human behavior with supervised learning", "relevant_ids": ["2502.18447"]}
+{"query": "which LLM hidden states best represent authors for psychological prediction tasks", "relevant_ids": ["2503.00124"]}
+{"query": "counterfactual explanations for image regression models using diffusion", "relevant_ids": ["2503.20595"]}
+{"query": "text-to-video generation customized with several subjects and a given motion", "relevant_ids": ["2503.21781"]}
+{"query": "fairness of image classifiers under corrupted or noisy test images using sharpness-aware training", "relevant_ids": ["2503.22934"]}
+{"query": "generating synthetic fake news with LLMs by manipulating facts to train detectors", "relevant_ids": ["2503.24206"]}
+{"query": "making LLMs use the given context faithfully by enhancing specific layers", "relevant_ids": ["2504.15630"]}
+{"query": "neural architecture search tailored to medical imaging tasks", "relevant_ids": ["2504.15865"]}
+{"query": "completing partial point clouds to improve 6-DoF robot grasping", "relevant_ids": ["2504.16320"]}
+{"query": "predicting antenna near-field from far-field measurements with a CNN", "relevant_ids": ["2504.17065"]}
+{"query": "single-stage network for recognizing table structure in documents", "relevant_ids": ["2504.17522"]}
+{"query": "predicting lithium-ion battery remaining lifespan by fusing multiple data sources", "relevant_ids": ["2504.18230"]}
+{"query": "how weak-to-strong AI oversight scales with the capability gap", "relevant_ids": ["2504.18530"]}
+{"query": "predicting where a person in an image is looking using depth and saliency fusion", "relevant_ids": ["2504.19271"]}
+{"query": "overlapping computation and inter-GPU communication on consumer GPUs", "relevant_ids": ["2504.19519"]}
+{"query": "adaptive-rank SVD to compress neural network layers", "relevant_ids": ["2504.20078"]}
+{"query": "mixture of experts for fault prediction in edge computing systems", "relevant_ids": ["2504.20446"]}
+{"query": "using multiple video frames to resolve ambiguity in monocular 3D lane detection", "relevant_ids": ["2504.20525"]}
+{"query": "re-identifying people from sanitized or synthetic text despite PII removal", "relevant_ids": ["2504.21035"]}
+{"query": "is one long chain of thought better than many short parallel ones for reasoning", "relevant_ids": ["2505.21825"]}
+{"query": "distilling long chain-of-thought reasoning into small models with error-aware reflection", "relevant_ids": ["2505.22131"]}
+{"query": "lexical normalization of informal Japanese text", "relevant_ids": ["2505.22273"]}
+{"query": "bandit pure exploration when the set of correct answers is infinite", "relevant_ids": ["2505.22473"]}
+{"query": "augmenting IMU data with musculoskeletal simulation to assess exercise quality", "relevant_ids": ["2505.24415"]}
+{"query": "improving CLIP's sensitivity to fine visual details by inverting a generative model", "relevant_ids": ["2505.24517"]}
+{"query": "semi-supervised medical image segmentation under domain shift using intermediate domains", "relevant_ids": ["2505.24567"]}
+{"query": "ultra-short-term wind power forecasting with a large language model", "relevant_ids": ["2506.00531"]}
+{"query": "are GraphRAG performance gains real? unbiased evaluation of graph-based RAG", "relevant_ids": ["2506.06331"]}
+{"query": "ASR for named entities whose spelling differs from pronunciation", "relevant_ids": ["2506.18703"]}
+{"query": "place recognition from point clouds using persistent homology", "relevant_ids": ["2506.18725"]}
+{"query": "packing LLM tokens into wireless packets to preserve meaning under errors", "relevant_ids": ["2506.19451"]}
+{"query": "robustness of vision-language models to real vs 3D-printed objects in robot scenes", "relevant_ids": ["2506.19579"]}
+{"query": "detecting AI-generated fake satellite images with frequency-domain features", "relevant_ids": ["2506.20599"]}
+{"query": "fast and slow thinking for visual reasoning with more inference-time compute", "relevant_ids": ["2506.22075"]}
+{"query": "aligning piano MIDI files with audio recordings using a neural network", "relevant_ids": ["2506.22237"]}
+{"query": "vision-language-action pretraining that calibrates coordinate systems across robot scenes", "relevant_ids": ["2506.22242"]}
+{"query": "optical flow for 360-degree panoramic images with distortion near the poles", "relevant_ids": ["2506.23897"]}
+{"query": "benchmark testing whether multimodal LLMs can spot subtle visual clues of cheating", "relevant_ids": ["2507.00045"]}
+{"query": "traffic speed prediction robust to anomalous sensor data with graph networks", "relevant_ids": ["2507.00085"]}
+{"query": "semi-supervised segmentation of small lung vessels in CT for COPD patients", "relevant_ids": ["2507.19074"]}
+{"query": "3D occupancy for self-driving cars from cameras only, no LiDAR labels", "relevant_ids": ["2507.19451"]}
+{"query": "ethical issues in sourcing training data for code generation models", "relevant_ids": ["2507.19743"]}
+{"query": "semi-supervised medical image segmentation with consistency across different images", "relevant_ids": ["2507.21440"]}
+{"query": "faster reward fine-tuning of diffusion models by shortcutting the denoising chain", "relevant_ids": ["2507.22604"]}
+{"query": "formal causal explanations for image classifier predictions", "relevant_ids": ["2507.23497"]}
+{"query": "synthesizing medical images from masks with a distilled ControlNet", "relevant_ids": ["2507.23652"]}
+{"query": "early failure detection with signal temporal logic monitoring and machine learning", "relevant_ids": ["2508.17786"]}
+{"query": "portfolio construction for signal-based trading with sparse spectrum", "relevant_ids": ["2508.18596"]}
+{"query": "generating stylized live sports captions with vision-language models", "relevant_ids": ["2508.19295"]}
+{"query": "diffusion models for collision-free motion planning of many robots", "relevant_ids": ["2508.20095"]}
+{"query": "speeding up diffusion-based talking head video generation with caching", "relevant_ids": ["2509.00052"]}
+{"query": "robot that ties rebar at construction sites using diffusion policies", "relevant_ids": ["2509.00065"]}
+{"query": "distilling camera knowledge into LiDAR 3D segmentation with domain adaptation", "relevant_ids": ["2509.00379"]}
+{"query": "training-free segmentation of satellite images with vision-language models", "relevant_ids": ["2509.00598"]}
+{"query": "combining several vision encoders in a multimodal LLM", "relevant_ids": ["2509.00664"]}
+{"query": "classifying atypical mitotic figures in pathology images with foundation models", "relevant_ids": ["2509.02601"]}
+{"query": "do self-supervised speech models learn morphology like plural endings", "relevant_ids": ["2509.22973"]}
+{"query": "comparing vision transformers for dental disease classification", "relevant_ids": ["2509.23100"]}
+{"query": "steering how Gemma interprets \"with\" prepositional phrases", "relevant_ids": ["2509.23204"]}
+{"query": "data leakage in evaluating spatial interpolation of sensor data with graph networks", "relevant_ids": ["2509.23631"]}
+{"query": "shared task on predicting and placing citations in scientific papers", "relevant_ids": ["2509.24283"]}
+{"query": "compact universal model architecture for on-device AI", "relevant_ids": ["2509.24601"]}
+{"query": "LLMs correcting speech recognition errors for people with speech disorders", "relevant_ids": ["2509.25048"]}
+{"query": "personalized learning agent combining cognitive diagnosis, adaptive testing and LLM feedback", "relevant_ids": ["2510.22559"]}
+{"query": "large benchmark for tracking planar objects in video", "relevant_ids": ["2510.23368"]}
+{"query": "conditional density estimation with a neural network that outputs wave functions", "relevant_ids": ["2510.23449"]}
+{"query": "neural surrogate models to identify lithium-ion battery model parameters quickly", "relevant_ids": ["2510.24135"]}
+{"query": "steering diffusion model sampling toward multiple objectives like molecule properties", "relevant_ids": ["2510.26278"]}
+{"query": "Bayesian transfer learning for engineering predictions with little data", "relevant_ids": ["2510.26541"]}
+{"query": "denoising and classifying marine mammal calls in noisy underwater audio", "relevant_ids": ["2510.26838"]}
+{"query": "why recursive number word systems across languages are regular", "relevant_ids": ["2510.27049"]}
+{"query": "aligning EEG brain signals with speech and vision model embeddings", "relevant_ids": ["2511.00065"]}
+{"query": "adding formal verification to vibe coding with LLMs", "relevant_ids": ["2511.00202"]}
+{"query": "vision-language model reliability under image corruption beyond accuracy", "relevant_ids": ["2511.19032"]}
+{"query": "BERT model for the Kyrgyz language", "relevant_ids": ["2511.20182"]}
+{"query": "RISC-V hardware accelerator for depthwise separable convolutions", "relevant_ids": ["2511.21232"]}
+{"query": "AI agent that diagnoses the physical causes of extreme weather events", "relevant_ids": ["2511.21444"]}
+{"query": "shift scheduling for contact center agents with integer programming", "relevant_ids": ["2511.22632"]}
+{"query": "attention in neural SDE RNNs for irregularly sampled time series with gaps", "relevant_ids": ["2511.23238"]}
+{"query": "early risk detection of gambling disorder from social media posts", "relevant_ids": ["2511.23325"]}
+{"query": "multilingual benchmark for GUI agents' perception and reasoning", "relevant_ids": ["2512.00756"]}
+{"query": "clustering algorithms whose point labels stay stable as data changes", "relevant_ids": ["2512.19654"]}
+{"query": "interpretable automated essay scoring aligned with grading rubrics", "relevant_ids": ["2512.20817"]}
+{"query": "predicting lung nodule malignancy from CT scans over time and clinical data", "relevant_ids": ["2512.20898"]}
+{"query": "4D dynamic scene reconstruction that separates objects without video segmentation", "relevant_ids": ["2512.22745"]}
+{"query": "LLM planning with tree search that reflects on its mistakes", "relevant_ids": ["2512.23167"]}
+{"query": "open-vocabulary segmentation fixing CLIP's bias toward foreground objects", "relevant_ids": ["2601.20064"]}
+{"query": "whole slide image cancer survival prediction combining histology and clinical data", "relevant_ids": ["2601.20347"]}
+{"query": "explainable machine learning for Parkinson's disease diagnosis", "relevant_ids": ["2601.22516"]}
+{"query": "LLMs solve abstract math benchmarks but fail word problems grounded in real scenarios", "relevant_ids": ["2601.23048"]}
+{"query": "clock drift and year 2038 timestamp failures in energy IoT devices", "relevant_ids": ["2601.23147"]}
+{"query": "using LLM prompt chains to build search strategies for systematic reviews", "relevant_ids": ["2602.00011"]}
+{"query": "differentially private generalized linear contextual bandits", "relevant_ids": ["2602.00417"]}
+{"query": "causal analysis of which prompt features cause LLM jailbreaks", "relevant_ids": ["2602.04893"]}
+{"query": "what biology scGPT gene embeddings encode, probed geometrically", "relevant_ids": ["2602.22247"]}
+{"query": "removing speckle noise from ultrasound images with a diffusion model", "relevant_ids": ["2602.22717"]}
+{"query": "small language models classifying leader and follower roles for robots", "relevant_ids": ["2602.23312"]}
+{"query": "multimodal LLM reasoning for domain generalization in image classification", "relevant_ids": ["2602.23777"]}
+{"query": "best arm identification when pulling arms consumes limited resources", "relevant_ids": ["2602.24146"]}
+{"query": "spike-timing-dependent plasticity with reward modulation for MNIST digit recognition", "relevant_ids": ["2603.00710"]}
+{"query": "does a multilingual translation model share one concept space across languages", "relevant_ids": ["2603.02258"]}
+{"query": "detecting anomalies in months of dense GPS trajectories efficiently", "relevant_ids": ["2603.25255"]}
+{"query": "deep energy method for solid mechanics with random material properties", "relevant_ids": ["2603.26030"]}
+{"query": "inferring distributions of connectivity in low-rank RNNs from neural recordings", "relevant_ids": ["2603.26506"]}
+{"query": "zero-shot object removal from photos with diffusion attention manipulation", "relevant_ids": ["2603.27555"]}
+{"query": "empirical likelihood inference for non-differentiable functionals", "relevant_ids": ["2603.27743"]}
+{"query": "negative polarity and depth charge illusions in LLMs across Pythia scales", "relevant_ids": ["2603.27855"]}
+{"query": "quality of LLM-written prior authorization letters for insurers", "relevant_ids": ["2603.29366"]}
+{"query": "measuring how compact and legible attribution heatmaps are", "relevant_ids": ["2603.29491"]}
+{"query": "which attention layers decide unspecified attributes in text-to-image diffusion", "relevant_ids": ["2604.06052"]}
+{"query": "conformal prediction to interpret temporal concepts in LLM agent behavior", "relevant_ids": ["2604.19775"]}
+{"query": "routing experts by modality in mixture-of-experts vision-language models", "relevant_ids": ["2604.23996"]}
+{"query": "sentiment and emotion classification of Indonesian marketplace reviews with slang", "relevant_ids": ["2604.24720"]}
+{"query": "mobile agent localizing pollution sources in a physical field with belief distillation", "relevant_ids": ["2604.26095"]}
+{"query": "lifting 2D human pose to 3D from a single frame using diffusion", "relevant_ids": ["2604.26620"]}
+{"query": "when should a coding agent trust its retrieved memories, bandit with abstention", "relevant_ids": ["2604.27283"]}
+{"query": "adaptive time steps for graph diffusion models using Fisher-Rao geometry", "relevant_ids": ["2605.00250"]}
+{"query": "matching liver vessels between CT and laparoscopic ultrasound during surgery", "relevant_ids": ["2605.29570"]}
+{"query": "training LLM tutors with reinforcement learning to teach Socratically instead of giving answers", "relevant_ids": ["2605.29582"]}
+{"query": "LLMs get lost in multi-turn conversations; distillation from the full-prompt answer", "relevant_ids": ["2605.30251"]}
+{"query": "generating physically plausible 4D human-object interaction with Gaussian splats", "relevant_ids": ["2605.30268"]}
+{"query": "relative representations with learned anchors for latent space communication between models", "relevant_ids": ["2605.30596"]}
+{"query": "steering LLMs toward gender-neutral language by editing neurons", "relevant_ids": ["2605.30717"]}
+{"query": "MoE training framework designed for AI coding agents to extend", "relevant_ids": ["2605.31463"]}
+{"query": "sampling molecular Boltzmann distributions at lower temperature with annealing", "relevant_ids": ["2605.31498"]}
+{"query": "why CLIP-like embeddings fail to bind colors to the right shapes", "relevant_ids": ["2605.31503"]}
+{"query": "do Fourier neural operators really work at higher resolutions than trained on", "relevant_ids": ["2606.00677"]}
+{"query": "using unsafe knowledge with a safety router instead of refusal training", "relevant_ids": ["2606.00686"]}
+{"query": "fusing fMRI and DTI brain scans for mild cognitive impairment", "relevant_ids": ["2606.07635"]}
+{"query": "active inference for traffic light control with noisy sensors", "relevant_ids": ["2606.13698"]}
+{"query": "LLM agent with expert guidance writing fast GPU kernels", "relevant_ids": ["2606.26758"]}
+{"query": "survey of quantization for communication-efficient federated learning", "relevant_ids": ["2606.26822"]}
+{"query": "finding stationary points of nonconvex functions with only comparison queries", "relevant_ids": ["2606.27082"]}
+{"query": "transferring relational knowledge from language to vision in MLLMs via optimal transport", "relevant_ids": ["2606.29462"]}
+{"query": "world model for visual navigation that plans trajectories with spatial perception", "relevant_ids": ["2606.29908"]}
+{"query": "action tokenizer conditioned on robot state for vision-language-action models", "relevant_ids": ["2606.30113"]}
+{"query": "multimodal learning robust to missing modalities using mixture of experts", "relevant_ids": ["2606.30355"]}
+{"query": "truck and drone delivery routing with parcel lockers and no-fly zones", "relevant_ids": ["2606.30680"]}
+{"query": "restoring sparse-view computed laminography scans for non-destructive testing with Mamba", "relevant_ids": ["2606.31353"]}
+{"query": "visualizing token-level decisions of LLMs during code generation", "relevant_ids": ["2607.01235"]}
+{"query": "fast batched Sinkhorn optimal transport for many small problems on GPU", "relevant_ids": ["2607.24741"]}
+{"query": "reconstructing city-wide air pollution maps from sparse sensors with generative models", "relevant_ids": ["2607.25687"]}
+{"query": "training-free multi-shot cinematic video generation with consistent characters", "relevant_ids": ["2607.26529"]}
+{"query": "survey of LLMs for finding and screening scientific literature", "relevant_ids": ["2607.26670"]}
+{"query": "adversarial attacks on graph traffic forecasting models revisited", "relevant_ids": ["2607.27604"]}
+{"query": "giving AI agents access to life-science literature through a knowledge layer", "relevant_ids": ["2607.28229"]}
+{"query": "reducing metal streak artifacts in CT scans with flow matching", "relevant_ids": ["2607.28759"]}
+{"query": "LLM agents bargaining with private information in supply chain procurement", "relevant_ids": ["2608.07538"]}
+{"query": "multimodal medical prediction when modalities are only partly paired, Alzheimer's MRI", "relevant_ids": ["2608.25970"]}
+{"query": "fine-tuning Whisper for an indigenous Amazonian language", "relevant_ids": ["2608.26060"]}
+{"query": "LLM logical reasoning with a logic knowledge graph and symbolic solver", "relevant_ids": ["2608.26836"]}
+{"query": "on-policy distillation for flow matching image models without a teacher", "relevant_ids": ["2608.26872"]}
+{"query": "silent trials to evaluate pathology AI in hospital workflows before deployment", "relevant_ids": ["2608.28708"]}
+{"query": "benchmark of LLM agents taking clinical actions in primary care", "relevant_ids": ["2608.30188"]}
+{"query": "one-step real-world image super-resolution with pixel-space flow matching", "relevant_ids": ["2608.30782"]}
+{"query": "benchmark and fine-tuning language models on ECG interpretation knowledge", "relevant_ids": ["2608.30893"]}
+{"query": "multi-agent pipeline generating synthetic clinical notes from structured EHR", "relevant_ids": ["2609.22164"]}
+{"query": "recursive self-improvement of agent harnesses with branching proposals", "relevant_ids": ["2609.37834"]}
+{"query": "information bottleneck variant that targets hypothesis testing error exponents", "relevant_ids": ["2609.37994"]}
+{"query": "long-tailed LiDAR 3D object detection with geometry-aware resampling", "relevant_ids": ["2609.38116"]}
+{"query": "reinforcement learning with protein structure for machine-learning-guided directed evolution", "relevant_ids": ["2609.39048"]}
+{"query": "query-agnostic KV cache eviction for long-context LLM inference", "relevant_ids": ["2610.00412"]}
+{"query": "does the starting population matter for LLM-driven evolutionary discovery", "relevant_ids": ["2610.00707"]}
+{"query": "agent for ARC-AGI-3 that writes executable world models as hypotheses", "relevant_ids": ["2610.00834"]}
+{"query": "post-training planners on branching alternatives mined from egocentric household videos", "relevant_ids": ["2610.23907"]}
+{"query": "re-identifying individual seahorses from underwater photos", "relevant_ids": ["2610.39857"]}
+{"query": "estimating soil moisture with knowledge distillation from crop images", "relevant_ids": ["2610.40432"]}
+{"query": "detecting bad dental X-ray segmentations without ground truth when models are overconfident", "relevant_ids": ["2610.40587"]}
+{"query": "theoretical definition of foundation models that can do any task zero-shot", "relevant_ids": ["2610.40934"]}
+{"query": "robot control with RL that stays robust when motors degrade", "relevant_ids": ["2610.41348"]}
+{"query": "authorization for computer-use agents consistent across GUI, CLI and API", "relevant_ids": ["2610.41397"]}
+{"query": "routing image editing requests among models aware of retries and failure history", "relevant_ids": ["2610.41460"]}
+{"query": "LoRA fine-tuning for cross-modal music retrieval between audio, sheet music and scores", "relevant_ids": ["2610.41512"]}
+{"query": "discovering physical variables from raw data with causal representation learning", "relevant_ids": ["2611.36683"]}
+{"query": "preventing LLM agents from overwriting stale documents with versioned edit contracts", "relevant_ids": ["2611.40161"]}
+{"query": "python library for adversarial train/test splits", "relevant_ids": ["2611.40376"]}
+{"query": "generating videos with multiple specific people while keeping their identities", "relevant_ids": ["2611.41197"]}
+{"query": "sound source localization that generalizes across microphone array geometries", "relevant_ids": ["2612.20261"]}
+{"query": "AI-assisted cryptanalysis breaking Chinese next-generation cipher candidates", "relevant_ids": ["2612.20473"]}
+{"query": "agentic AI inspecting highway work zones against standards using connected vehicle data", "relevant_ids": ["2612.20481"]}
+{"query": "feedback for coding agents fixing 3D modeling programs", "relevant_ids": ["2612.20801"]}
+{"query": "forecasting 3D surgical instrument motion from video", "relevant_ids": ["2612.21190"]}
+{"query": "safety constraints for imitation-learned driving policies with neural control barrier functions", "relevant_ids": ["2612.23407"]}
+{"query": "LLM agents coordinating crowdsourced sensing in cities", "relevant_ids": ["2612.23952"]}
+{"query": "identifying hidden capabilities of a system with probes in probabilistic automata", "relevant_ids": ["2612.24038"]}
+{"query": "efficient post-training of an open-weight enterprise agent model", "relevant_ids": ["2612.25636"]}
+{"query": "one model for both multi-subject image customization and style transfer, routed by prompt", "relevant_ids": ["2612.26844"]}
