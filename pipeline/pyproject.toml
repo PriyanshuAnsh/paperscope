@@ -8,6 +8,7 @@ dependencies = [
     "bm25s>=0.3.17",
     "datasets>=5.2.0",
     "httpx>=0.28",
+    "matplotlib>=3.11.2",
     "numpy>=2.2",
     "sentence-transformers>=6.3.0",
 ]

@@ -132,6 +132,72 @@ def cmd_train(args) -> None:
     )
 
 
+RERANKER = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+DENSE = ("base", "ft-questions", "ft-citations", "ft-both")
+
+
+def _model_path(name: str) -> str:
+    return BASE_MODEL if name == "base" else str(data_dir() / "models" / name)
+
+
+def cmd_embed(args) -> None:
+    """Embed every paper with each model -> serve/vectors-<name>.f32 (+ serve/corpus.jsonl)."""
+    from sentence_transformers import SentenceTransformer
+
+    from paperscope.arxiv import load_papers
+    from paperscope.export import embed_corpus, write_corpus
+
+    d = data_dir()
+    papers = load_papers(d / "papers.jsonl")
+    write_corpus(papers, d / "serve" / "corpus.jsonl")
+    for name in args.models:
+        model = SentenceTransformer(_model_path(name))
+        v = embed_corpus(model, papers, d / "serve" / f"vectors-{name}.f32")
+        print(f"{name}: {v.shape}")
+
+
+def cmd_ablation(args) -> None:
+    from sentence_transformers import CrossEncoder, SentenceTransformer
+
+    from paperscope.ablation import citation_tests, evaluate, write_report
+    from paperscope.arxiv import load_papers
+    from paperscope.export import read_vectors
+    from paperscope.retrieval import BM25Index, DenseIndex, rerank, rrf
+    from paperscope.splits import Splits
+    from paperscope.testset import load_testset
+
+    d = data_dir()
+    papers = load_papers(d / "papers.jsonl")
+    by_id = {p.id: p for p in papers}
+    tests = {"hand-checked": load_testset(d / "testset.jsonl", by_id)}
+    held = Splits.load(d / "splits.json").heldout_citations
+    if held:
+        tests["held-out citations"] = citation_tests(held, {p.id: p.title for p in papers})
+
+    bm25 = BM25Index(papers)
+    variants = {"BM25": bm25.search}
+    dense = {}
+    for name in DENSE:
+        vec = d / "serve" / f"vectors-{name}.f32"
+        if not vec.exists():
+            print(f"skipping {name}: no {vec.name} (run `embed` first)")
+            continue
+        dense[name] = DenseIndex(SentenceTransformer(_model_path(name)), papers, read_vectors(vec))
+        variants[f"dense: {name}"] = dense[name].search
+    best = dense.get("ft-both") or dense.get("base")
+    if best is not None:
+
+        def hybrid(q: str, k: int) -> list[str]:
+            return rrf([bm25.search(q, 50), best.search(q, 50)])[:k]
+
+        ce = CrossEncoder(RERANKER)
+        variants["hybrid (BM25 + best dense, RRF)"] = hybrid
+        variants["hybrid + reranker"] = lambda q, k: rerank(ce, q, hybrid(q, 25), by_id, top=k)
+    rows = evaluate(variants, tests)
+    write_report(rows, d / "results")
+    print((d / "results" / "ablation.md").read_text())
+
+
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = argparse.ArgumentParser(prog="paperscope")
@@ -167,6 +233,11 @@ def main(argv: list[str] | None = None) -> None:
     t.add_argument("--epochs", type=int, default=1)
     t.add_argument("--batch-size", type=int, default=64)
     t.set_defaults(func=cmd_train)
+    e = sub.add_parser("embed", help="embed all papers with each model")
+    e.add_argument("--models", nargs="+", default=list(DENSE))
+    e.set_defaults(func=cmd_embed)
+    a = sub.add_parser("ablation", help="score every search variant on the test sets")
+    a.set_defaults(func=cmd_ablation)
     args = p.parse_args(argv)
     args.func(args)
 
