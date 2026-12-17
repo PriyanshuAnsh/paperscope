@@ -8,3 +8,5 @@ web/dist/
 server/target/
 .DS_Store
 server/target/
+web/node_modules/
+server/src/main/resources/static/
