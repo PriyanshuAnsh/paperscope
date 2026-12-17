@@ -76,6 +76,39 @@ def cmd_qgen(args) -> None:
     print(asyncio.run(run()))
 
 
+def cmd_draft(args) -> None:
+    """Draft test questions for the test papers (one LLM pass, same prompt as qgen)."""
+    import asyncio
+
+    from paperscope.arxiv import load_papers
+    from paperscope.qgen import generate
+    from paperscope.splits import Splits
+
+    d = data_dir()
+    wanted = set(Splits.load(d / "splits.json").test_papers)
+    papers = [p for p in load_papers(d / "papers.jsonl") if p.id in wanted]
+
+    async def run() -> dict:
+        async with httpx.AsyncClient(base_url=args.base_url) as client:
+            return await generate(papers, d / "testset_draft.jsonl", client, args.model)
+
+    print(asyncio.run(run()))
+
+
+def cmd_review(args) -> None:
+    from paperscope.arxiv import load_papers
+    from paperscope.qgen import load_queries
+    from paperscope.testset import review
+
+    d = data_dir()
+    papers = {p.id: p for p in load_papers(d / "papers.jsonl")}
+    draft = load_queries(d / "testset_draft.jsonl")
+    if args.one_per_paper:
+        seen: set[str] = set()
+        draft = [r for r in draft if not (r["paper_id"] in seen or seen.add(r["paper_id"]))]
+    review(draft, papers, d / "testset.jsonl")
+
+
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = argparse.ArgumentParser(prog="paperscope")
@@ -96,6 +129,13 @@ def main(argv: list[str] | None = None) -> None:
     q.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
     q.add_argument("--concurrency", type=int, default=64)
     q.set_defaults(func=cmd_qgen)
+    dr = sub.add_parser("draft", help="draft test questions for the test papers")
+    dr.add_argument("--base-url", default="http://127.0.0.1:8000")
+    dr.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
+    dr.set_defaults(func=cmd_draft)
+    rv = sub.add_parser("review", help="accept, edit or reject drafted test questions")
+    rv.add_argument("--one-per-paper", action=argparse.BooleanOptionalAction, default=True)
+    rv.set_defaults(func=cmd_review)
     args = p.parse_args(argv)
     args.func(args)
 
