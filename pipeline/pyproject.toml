@@ -4,8 +4,10 @@ version = "0.1.0"
 description = "Offline ML pipeline for paperscope: data, question generation, fine-tuning, evaluation, export"
 requires-python = ">=3.13"
 dependencies = [
+    "bm25s>=0.3.17",
     "httpx>=0.28",
     "numpy>=2.2",
+    "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]
