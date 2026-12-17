@@ -7,3 +7,4 @@ node_modules/
 web/dist/
 server/target/
 .DS_Store
+server/target/

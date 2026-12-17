@@ -67,3 +67,29 @@ def test_onnx_reranker_matches_cross_encoder(tmp_path):
     want = np.asarray(ce.predict(pairs))
     got = onnx_rerank(tmp_path / "rr", pairs)
     assert np.allclose(want, got, atol=1e-3)
+
+
+@pytest.mark.slow
+def test_embedder_config_carries_query_prefix(tmp_path):
+    from sentence_transformers import SentenceTransformer
+
+    from paperscope.export import export_embedder
+    from paperscope.text import QUERY_PREFIX
+
+    export_embedder(SentenceTransformer("BAAI/bge-small-en-v1.5"), tmp_path / "m")
+    cfg = json.loads((tmp_path / "m" / "config.json").read_text())
+    assert cfg["query_prefix"] == QUERY_PREFIX and cfg["max_length"] == 512
+
+
+@pytest.mark.slow
+def test_reranker_parity_file_holds_python_scores(tmp_path):
+    from sentence_transformers import CrossEncoder
+
+    from paperscope.export import write_reranker_parity
+
+    ce = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+    pairs = [("attention", "Transformers use attention."), ("attention", "Soil moisture.")]
+    write_reranker_parity(ce, pairs, tmp_path / "parity.json")
+    data = json.loads((tmp_path / "parity.json").read_text())
+    assert data["pairs"] == [list(p) for p in pairs]
+    assert data["scores"][0] > data["scores"][1]

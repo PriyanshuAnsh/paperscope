@@ -212,7 +212,12 @@ def cmd_export(args) -> None:
     """ONNX models + tokenizers + parity files for the Java server, under serve/models."""
     from sentence_transformers import CrossEncoder, SentenceTransformer
 
-    from paperscope.export import export_embedder, export_reranker, write_parity
+    from paperscope.export import (
+        export_embedder,
+        export_reranker,
+        write_parity,
+        write_reranker_parity,
+    )
 
     out = data_dir() / "serve" / "models"
     for name in args.models:
@@ -224,7 +229,10 @@ def cmd_export(args) -> None:
         export_embedder(st, out / name)
         write_parity(st, PARITY_TEXTS, out / name / "parity.json")
         print(f"exported {name}")
-    export_reranker(CrossEncoder(RERANKER, device="cpu"), out / "reranker")
+    ce = CrossEncoder(RERANKER, device="cpu")
+    export_reranker(ce, out / "reranker")
+    pairs = [(t.split(": ", 1)[-1], d) for t in PARITY_TEXTS[:2] for d in PARITY_TEXTS[2:]]
+    write_reranker_parity(ce, pairs, out / "reranker" / "parity.json")
     print("exported reranker")
 
 

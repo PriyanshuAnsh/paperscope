@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from paperscope.arxiv import Paper
-from paperscope.text import paper_text
+from paperscope.text import QUERY_PREFIX, paper_text
 
 
 def write_corpus(papers: list[Paper], path: Path) -> None:
@@ -44,12 +44,12 @@ def read_vectors(path: Path, dim: int = 384) -> np.ndarray:
 INPUTS = ["input_ids", "attention_mask", "token_type_ids"]
 
 
-def _save_tokenizer(hf_tokenizer, max_len: int, out: Path) -> None:
+def _save_tokenizer(hf_tokenizer, max_len: int, out: Path, **config) -> None:
     tok = hf_tokenizer.backend_tokenizer
     tok.enable_truncation(max_len)
     tok.no_padding()
     tok.save(str(out / "tokenizer.json"))
-    (out / "config.json").write_text(json.dumps({"max_length": max_len}))
+    (out / "config.json").write_text(json.dumps({"max_length": max_len} | config))
 
 
 def _export(module, out: Path, output_name: str) -> None:
@@ -99,7 +99,7 @@ def export_embedder(st_model, out: Path) -> None:
     transformer.eval()
     with torch.no_grad():
         _export(Embed().eval(), out, "embedding")
-    _save_tokenizer(st_model.tokenizer, st_model.max_seq_length, out)
+    _save_tokenizer(st_model.tokenizer, st_model.max_seq_length, out, query_prefix=QUERY_PREFIX)
 
 
 def export_reranker(cross_encoder, out: Path, max_len: int = 512) -> None:
@@ -158,3 +158,9 @@ def write_parity(st_model, texts: list[str], path: Path) -> None:
     """Sentences and their Python embeddings; the Java test must reproduce them."""
     v = st_model.encode(texts, normalize_embeddings=True)
     path.write_text(json.dumps({"texts": texts, "embeddings": v.round(7).tolist()}))
+
+
+def write_reranker_parity(cross_encoder, pairs: list[tuple[str, str]], path: Path) -> None:
+    """Query/passage pairs and their Python scores; the Java test must reproduce them."""
+    scores = [float(x) for x in cross_encoder.predict(pairs)]
+    path.write_text(json.dumps({"pairs": [list(p) for p in pairs], "scores": scores}))
