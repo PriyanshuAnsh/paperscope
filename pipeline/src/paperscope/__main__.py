@@ -28,6 +28,18 @@ def cmd_fetch(args) -> None:
     print(f"{n} papers in {data_dir() / 'papers.jsonl'}")
 
 
+def cmd_citations(args) -> None:
+    from paperscope.arxiv import load_papers
+    from paperscope.citations import citation_pairs, fetch_openalex, load_rows
+
+    d = data_dir()
+    ids = [p.id for p in load_papers(d / "papers.jsonl")]
+    with httpx.Client() as client:
+        fetch_openalex(ids, d / "openalex.jsonl", client)
+    pairs = citation_pairs(load_rows(d / "openalex.jsonl"))
+    print(f"{len(pairs)} citation pairs inside the collection of {len(ids)} papers")
+
+
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = argparse.ArgumentParser(prog="paperscope")
@@ -37,6 +49,8 @@ def main(argv: list[str] | None = None) -> None:
     f.add_argument("--per-month", type=int, default=2_100, help="cap per month (spreads dates)")
     f.add_argument("--until", help="newest month to fetch, YYYY-MM (default: this month)")
     f.set_defaults(func=cmd_fetch)
+    c = sub.add_parser("citations", help="download citation links from OpenAlex")
+    c.set_defaults(func=cmd_citations)
     args = p.parse_args(argv)
     args.func(args)
 
