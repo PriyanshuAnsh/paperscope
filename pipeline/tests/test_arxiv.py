@@ -88,3 +88,15 @@ def test_fetch_skips_months_already_completed(tmp_path):
 def test_paper_round_trips_through_json():
     p = parse_feed(FIXTURE)[0]
     assert Paper(**json.loads(json.dumps(p.__dict__))) == p
+
+
+def test_fetch_caps_papers_per_month_to_spread_the_collection(tmp_path):
+    out = tmp_path / "papers.jsonl"
+    calls: list = []
+    client = httpx.Client(transport=httpx.MockTransport(_fake_arxiv(5, 2, calls)))
+    fetch(
+        ["cs.LG"], total=6, out=out, client=client, until="2026-02", page_size=2, delay=0,
+        per_month=2,
+    )  # fmt: skip
+    months = [i.split(".")[0] for i in _ids(out)]
+    assert months == ["2602", "2602", "2601", "2601", "2512", "2512"]

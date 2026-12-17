@@ -106,8 +106,10 @@ def fetch(
     page_size: int = 1000,
     delay: float = 3.0,
     max_months: int = 120,
+    per_month: int | None = None,
 ) -> int:
-    """Append papers to `out` until it holds `total`. Returns the number of papers held."""
+    """Append papers to `out` until it holds `total`, taking at most `per_month` from each
+    month (spreads the collection over time). Returns the number of papers held."""
     cursor = out.with_name(out.name + ".cursor.json")
     done = set(json.loads(cursor.read_text())["done_months"]) if cursor.exists() else set()
     seen = {p.id for p in load_papers(out)}
@@ -117,8 +119,11 @@ def fetch(
                 break
             if month in done:
                 continue
+            prefix = month[2:4] + month[5:7]  # arXiv ids start with YYMM
+            in_month = sum(1 for i in seen if i.startswith(prefix))
+            cap = per_month if per_month is not None else total
             start = 0
-            while len(seen) < total:
+            while len(seen) < total and in_month < cap:
                 text = _get(
                     client,
                     {
@@ -131,14 +136,16 @@ def fetch(
                 )
                 page = parse_feed(text)
                 for p in page:
-                    if p.id not in seen and len(seen) < total:
+                    if p.id not in seen and len(seen) < total and in_month < cap:
                         seen.add(p.id)
+                        in_month += 1
                         f.write(json.dumps(asdict(p)) + "\n")
                 f.flush()
                 start += page_size
                 if delay:
                     time.sleep(delay)
-                if len(page) < page_size:
+                month_full = per_month is not None and in_month >= per_month
+                if len(page) < page_size or month_full:
                     done.add(month)
                     cursor.write_text(json.dumps({"done_months": sorted(done)}))
                     log.info("month %s done; %d papers", month, len(seen))

@@ -17,7 +17,14 @@ def cmd_fetch(args) -> None:
 
     until = args.until or datetime.date.today().strftime("%Y-%m")
     with httpx.Client() as client:
-        n = fetch(CATEGORIES, args.total, data_dir() / "papers.jsonl", client, until=until)
+        n = fetch(
+            CATEGORIES,
+            args.total,
+            data_dir() / "papers.jsonl",
+            client,
+            until=until,
+            per_month=args.per_month,
+        )
     print(f"{n} papers in {data_dir() / 'papers.jsonl'}")
 
 
@@ -27,6 +34,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="step", required=True)
     f = sub.add_parser("fetch", help="download arXiv metadata")
     f.add_argument("--total", type=int, default=50_000)
+    f.add_argument("--per-month", type=int, default=2_100, help="cap per month (spreads dates)")
     f.add_argument("--until", help="newest month to fetch, YYYY-MM (default: this month)")
     f.set_defaults(func=cmd_fetch)
     args = p.parse_args(argv)
