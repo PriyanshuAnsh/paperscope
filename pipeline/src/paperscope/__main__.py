@@ -56,6 +56,26 @@ def cmd_split(args) -> None:
     )
 
 
+def cmd_qgen(args) -> None:
+    import asyncio
+
+    from paperscope.arxiv import load_papers
+    from paperscope.qgen import generate
+    from paperscope.splits import Splits
+
+    d = data_dir()
+    wanted = set(Splits.load(d / "splits.json").qgen_papers)
+    papers = [p for p in load_papers(d / "papers.jsonl") if p.id in wanted]
+
+    async def run() -> dict:
+        async with httpx.AsyncClient(base_url=args.base_url) as client:
+            return await generate(
+                papers, d / "queries.jsonl", client, args.model, concurrency=args.concurrency
+            )
+
+    print(asyncio.run(run()))
+
+
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = argparse.ArgumentParser(prog="paperscope")
@@ -71,6 +91,11 @@ def main(argv: list[str] | None = None) -> None:
     sp.add_argument("--seed", type=int, default=0)
     sp.add_argument("--qgen", type=int, default=20_000, help="papers that get LLM questions")
     sp.set_defaults(func=cmd_split)
+    q = sub.add_parser("qgen", help="write search questions for papers with an LLM")
+    q.add_argument("--base-url", default="http://127.0.0.1:8000")
+    q.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
+    q.add_argument("--concurrency", type=int, default=64)
+    q.set_defaults(func=cmd_qgen)
     args = p.parse_args(argv)
     args.func(args)
 
