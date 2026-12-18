@@ -1,6 +1,8 @@
 package dev.paperscope;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -17,6 +19,7 @@ import org.apache.lucene.document.KnnFloatVectorField;
 import org.apache.lucene.document.StoredField;
 import org.apache.lucene.document.TextField;
 import org.apache.lucene.index.DirectoryReader;
+import org.apache.lucene.index.FieldInfos;
 import org.apache.lucene.index.IndexWriter;
 import org.apache.lucene.index.IndexWriterConfig;
 import org.apache.lucene.index.StoredFields;
@@ -30,6 +33,8 @@ import org.apache.lucene.search.Query;
 import org.apache.lucene.search.TermQuery;
 import org.apache.lucene.search.TopDocs;
 import org.apache.lucene.store.ByteBuffersDirectory;
+import org.apache.lucene.store.Directory;
+import org.apache.lucene.store.FSDirectory;
 
 /**
  * Lucene index over the corpus: BM25 on title + abstract, and one HNSW vector field per model.
@@ -38,6 +43,7 @@ import org.apache.lucene.store.ByteBuffersDirectory;
 public final class SearchIndex {
     private static final String TEXT = "text";
     private static final String ID = "id";
+    private static final String VEC = "vec_";
     private static final int MAX_TERMS = 1000;
 
     private final Analyzer analyzer = new EnglishAnalyzer();
@@ -51,16 +57,46 @@ public final class SearchIndex {
         this.models = Set.copyOf(models);
     }
 
+    /** Loads the per-model vectors; only called when the index must be built. */
+    @FunctionalInterface
+    public interface VectorSource {
+        Map<String, float[][]> load() throws IOException;
+    }
+
     /** Builds the index in memory. vectors maps model name to one row per paper, in corpus order. */
     public static SearchIndex inMemory(List<Paper> corpus, Map<String, float[][]> vectors) throws IOException {
+        var dir = new ByteBuffersDirectory();
+        build(dir, corpus, vectors);
+        return open(dir, corpus);
+    }
+
+    /**
+     * Opens the index saved in dir if it was built from inputs with the same fingerprint; otherwise
+     * builds it there (HNSW construction is the slow part of startup) and saves the fingerprint.
+     */
+    public static SearchIndex openOrBuild(Path dir, String fingerprint, List<Paper> corpus, VectorSource vectors)
+            throws IOException {
+        Path marker = dir.resolve("fingerprint");
+        if (Files.exists(marker) && Files.readString(marker).equals(fingerprint)) {
+            return open(FSDirectory.open(dir), corpus);
+        }
+        Files.createDirectories(dir);
+        Files.deleteIfExists(marker);
+        var fs = FSDirectory.open(dir);
+        build(fs, corpus, vectors.load());
+        Files.writeString(marker, fingerprint);
+        return open(fs, corpus);
+    }
+
+    private static void build(Directory dir, List<Paper> corpus, Map<String, float[][]> vectors) throws IOException {
         for (var e : vectors.entrySet()) {
             if (e.getValue().length != corpus.size()) {
                 throw new IllegalArgumentException(
                         e.getKey() + ": " + e.getValue().length + " vectors for " + corpus.size() + " papers");
             }
         }
-        var dir = new ByteBuffersDirectory();
-        try (var writer = new IndexWriter(dir, new IndexWriterConfig(new EnglishAnalyzer()))) {
+        var config = new IndexWriterConfig(new EnglishAnalyzer()).setOpenMode(IndexWriterConfig.OpenMode.CREATE);
+        try (var writer = new IndexWriter(dir, config)) {
             for (int i = 0; i < corpus.size(); i++) {
                 var p = corpus.get(i);
                 var doc = new Document();
@@ -74,11 +110,19 @@ public final class SearchIndex {
             }
             writer.forceMerge(1);
         }
-        return new SearchIndex(new IndexSearcher(DirectoryReader.open(dir)), corpus, vectors.keySet());
+    }
+
+    private static SearchIndex open(Directory dir, List<Paper> corpus) throws IOException {
+        var reader = DirectoryReader.open(dir);
+        var models = new java.util.HashSet<String>();
+        for (var fi : FieldInfos.getMergedFieldInfos(reader)) {
+            if (fi.name.startsWith(VEC)) models.add(fi.name.substring(VEC.length()));
+        }
+        return new SearchIndex(new IndexSearcher(reader), corpus, models);
     }
 
     private static String field(String model) {
-        return "vec_" + model;
+        return VEC + model;
     }
 
     /** Ids of the top n papers by BM25. Query text is analyzed, never parsed, so any input is safe. */

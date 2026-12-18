@@ -31,23 +31,34 @@ public class App {
         }
         long t0 = System.currentTimeMillis();
         var papers = CorpusLoader.papers(corpus);
-        var vectors = new LinkedHashMap<String, float[][]>();
+        var vectorFiles = new LinkedHashMap<String, Path>();
         var encoders = new LinkedHashMap<String, QueryEncoder>();
+        var fingerprint = new StringBuilder(stamp(corpus));
         for (var e : MODELS.entrySet()) {
             Path vec = serve.resolve("vectors-" + e.getValue() + ".f32");
             Path model = serve.resolve("models").resolve(e.getValue());
             if (Files.exists(vec) && Files.exists(model.resolve("model.onnx"))) {
-                vectors.put(e.getKey(), CorpusLoader.vectors(vec, papers.size()));
+                vectorFiles.put(e.getKey(), vec);
                 encoders.put(e.getKey(), new Embedder(model));
+                fingerprint.append('\n').append(e.getKey()).append(' ').append(stamp(vec));
             } else {
                 log.warn("model '{}' unavailable: need {} and {}", e.getKey(), vec, model);
             }
         }
-        if (vectors.isEmpty()) throw new IllegalStateException("no models available under " + serve);
-        var index = SearchIndex.inMemory(papers, vectors);
+        if (vectorFiles.isEmpty()) throw new IllegalStateException("no models available under " + serve);
+        var index = SearchIndex.openOrBuild(serve.resolve("index"), fingerprint.toString(), papers, () -> {
+            log.info("building the search index (first start only, about a minute)");
+            var vectors = new LinkedHashMap<String, float[][]>();
+            for (var e : vectorFiles.entrySet()) vectors.put(e.getKey(), CorpusLoader.vectors(e.getValue(), papers.size()));
+            return vectors;
+        });
         var reranker = new Reranker(serve.resolve("models/reranker"));
-        log.info("indexed {} papers for models {} in {} ms", index.size(), vectors.keySet(),
+        log.info("serving {} papers with models {} after {} ms", index.size(), index.models(),
                 System.currentTimeMillis() - t0);
         return new SearchService(index, encoders, reranker);
+    }
+
+    private static String stamp(Path file) throws IOException {
+        return file.getFileName() + " " + Files.size(file) + " " + Files.getLastModifiedTime(file).toMillis();
     }
 }

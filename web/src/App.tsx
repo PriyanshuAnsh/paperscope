@@ -15,7 +15,7 @@ const EXAMPLES = [
 export default function App() {
   const [models, setModels] = useState<string[]>(["base", "finetuned"]);
   const [mode, setMode] = useState<Mode>("finetuned");
-  const [rerank, setRerank] = useState(true);
+  const [rerank, setRerank] = useState(false);
   const [query, setQuery] = useState("");
   const [runs, setRuns] = useState<SearchResponse[]>([]);
   const [busy, setBusy] = useState(false);
@@ -88,7 +88,7 @@ export default function App() {
         )}
         <label className="rerank">
           <input type="checkbox" checked={rerank} onChange={(e) => setRerank(e.target.checked)} />
-          Rerank the top 25 with a cross-encoder
+          Rerank the top 25 with a cross-encoder (slower: about 3 s on a laptop CPU)
         </label>
       </div>
 

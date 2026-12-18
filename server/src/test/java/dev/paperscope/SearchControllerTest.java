@@ -32,6 +32,15 @@ class SearchControllerTest {
     }
 
     @Test
+    void rerankIsOffUnlessAskedFor() throws Exception {
+        mvc.perform(get("/api/search").param("q", "attention"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.results[0].scores.rerank").doesNotExist());
+        mvc.perform(get("/api/search").param("q", "attention").param("rerank", "true"))
+                .andExpect(jsonPath("$.results[0].scores.rerank").isNumber());
+    }
+
+    @Test
     void emptyQueryIs400() throws Exception {
         mvc.perform(get("/api/search").param("q", "   "))
                 .andExpect(status().isBadRequest())

@@ -25,7 +25,7 @@ public class SearchController {
             @RequestParam(name = "q", required = false) String q,
             @RequestParam(name = "k", defaultValue = "10") int k,
             @RequestParam(name = "model", required = false) String model,
-            @RequestParam(name = "rerank", defaultValue = "true") boolean rerank) {
+            @RequestParam(name = "rerank", defaultValue = "false") boolean rerank) {
         return service.search(q, k, model == null ? service.defaultModel() : model, rerank);
     }
 
