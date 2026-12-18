@@ -51,7 +51,7 @@ body {
   color: var(--sheet);
   cursor: pointer;
 }
-.searchbar button:disabled { opacity: 0.6; cursor: progress; }
+.searchbar button[aria-busy="true"] { opacity: 0.7; cursor: progress; }
 
 :focus-visible { outline: 3px solid var(--tuned); outline-offset: 2px; }
 

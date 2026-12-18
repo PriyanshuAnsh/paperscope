@@ -82,3 +82,27 @@ test("explains server errors instead of showing nothing", async () => {
   expect(await screen.findByRole("alert")).toBeTruthy();
   await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("query is empty"));
 });
+
+test("a slow earlier search never overwrites a newer one", async () => {
+  const pending: Record<string, (r: Response) => void> = {};
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((input: RequestInfo | URL) => {
+      const url = new URL(String(input), "http://x");
+      if (url.pathname === "/api/models") {
+        return Promise.resolve(Response.json({ models: ["base", "finetuned"], default: "finetuned" }));
+      }
+      return new Promise<Response>((resolve) => (pending[url.searchParams.get("q")!] = resolve));
+    }),
+  );
+  render(<App />);
+  search("first");
+  search("second");
+  await waitFor(() => expect(Object.keys(pending)).toContain("second"));
+  pending.second(Response.json({ query: "second", model: "finetuned", took_ms: 1, results: [result("2", "Second result")] }));
+  expect(await screen.findByText("Second result")).toBeTruthy();
+  pending.first(Response.json({ query: "first", model: "finetuned", took_ms: 1, results: [result("1", "First result")] }));
+  await new Promise((r) => setTimeout(r, 20));
+  expect(screen.queryByText("First result")).toBeNull();
+  expect(screen.getByText("Second result")).toBeTruthy();
+});

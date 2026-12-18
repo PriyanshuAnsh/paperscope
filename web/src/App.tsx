@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { K, type Result, type SearchResponse, fetchModels, search } from "./api";
 
 type Mode = "finetuned" | "base" | "compare";
@@ -20,6 +20,7 @@ export default function App() {
   const [runs, setRuns] = useState<SearchResponse[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const latest = useRef(0);
 
   useEffect(() => {
     fetchModels()
@@ -31,17 +32,20 @@ export default function App() {
   }, []);
 
   async function run(q: string) {
+    const id = ++latest.current; // only the newest search may update the page
     setQuery(q);
     setBusy(true);
     setError(null);
     const wanted = mode === "compare" ? ["base", "finetuned"] : [mode];
     try {
-      setRuns(await Promise.all(wanted.map((m) => search(q, m, rerank))));
+      const results = await Promise.all(wanted.map((m) => search(q, m, rerank)));
+      if (id === latest.current) setRuns(results);
     } catch (e) {
+      if (id !== latest.current) return;
       setRuns([]);
       setError(e instanceof Error ? e.message : String(e));
     } finally {
-      setBusy(false);
+      if (id === latest.current) setBusy(false);
     }
   }
 
@@ -69,7 +73,7 @@ export default function App() {
           aria-label="Search query"
           maxLength={10000}
         />
-        <button type="submit" disabled={busy}>
+        <button type="submit" aria-busy={busy}>
           Search
         </button>
       </form>

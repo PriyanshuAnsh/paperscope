@@ -42,6 +42,17 @@ def citation_tests(pairs: list[tuple[str, str]], titles: dict[str, str]) -> list
     return [{"query": titles[a], "relevant_ids": sorted(bs)} for a, bs in sorted(cited.items())]
 
 
+def unseen_citing(
+    held: list[tuple[str, str]], train: list[tuple[str, str]]
+) -> list[tuple[str, str]]:
+    """Held-out pairs whose citing paper never appears as a training query.
+
+    Held-out links are sampled per pair, so a citing paper's title is often a training query for
+    its other references; this subset is the strict test."""
+    anchors = {a for a, _ in train}
+    return [(a, b) for a, b in held if a not in anchors]
+
+
 def write_report(rows: list[dict], out: Path) -> None:
     import matplotlib
 

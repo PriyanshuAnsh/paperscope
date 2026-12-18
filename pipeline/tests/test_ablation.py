@@ -40,3 +40,11 @@ def test_report_writes_json_markdown_and_chart(tmp_path):
     md = (tmp_path / "ablation.md").read_text()
     assert "| perfect |" in md and "| half |" in md
     assert (tmp_path / "ablation.png").stat().st_size > 1000
+
+
+def test_unseen_citing_keeps_only_papers_never_used_as_training_queries():
+    from paperscope.ablation import unseen_citing
+
+    train = [("a", "x"), ("b", "y")]
+    held = [("a", "z"), ("c", "x"), ("c", "w")]
+    assert unseen_citing(held, train) == [("c", "x"), ("c", "w")]

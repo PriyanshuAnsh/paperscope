@@ -160,7 +160,7 @@ def cmd_embed(args) -> None:
 def cmd_ablation(args) -> None:
     from sentence_transformers import CrossEncoder, SentenceTransformer
 
-    from paperscope.ablation import citation_tests, evaluate, write_report
+    from paperscope.ablation import citation_tests, evaluate, unseen_citing, write_report
     from paperscope.arxiv import load_papers
     from paperscope.export import read_vectors
     from paperscope.retrieval import BM25Index, DenseIndex, rerank, rrf
@@ -171,9 +171,12 @@ def cmd_ablation(args) -> None:
     papers = load_papers(d / "papers.jsonl")
     by_id = {p.id: p for p in papers}
     tests = {"test set": load_testset(d / "testset.jsonl", by_id)}
-    held = Splits.load(d / "splits.json").heldout_citations
-    if held:
-        tests["held-out citations"] = citation_tests(held, {p.id: p.title for p in papers})
+    splits = Splits.load(d / "splits.json")
+    titles = {p.id: p.title for p in papers}
+    if splits.heldout_citations:
+        tests["held-out citations"] = citation_tests(splits.heldout_citations, titles)
+        unseen = unseen_citing(splits.heldout_citations, splits.train_citations)
+        tests["held-out citations, unseen citing papers"] = citation_tests(unseen, titles)
 
     bm25 = BM25Index(papers)
     variants = {"BM25": bm25.search}
@@ -191,12 +194,14 @@ def cmd_ablation(args) -> None:
         def hybrid(q: str, k: int) -> list[str]:
             return rrf([bm25.search(q, 50), best.search(q, 50)])[:k]
 
-        ce = CrossEncoder(RERANKER)
         variants["hybrid (BM25 + best dense, RRF)"] = hybrid
-        variants["hybrid + reranker"] = lambda q, k: rerank(ce, q, hybrid(q, 25), by_id, top=k)
+        if args.rerank:
+            ce = CrossEncoder(RERANKER)
+            variants["hybrid + reranker"] = lambda q, k: rerank(ce, q, hybrid(q, 25), by_id, top=k)
     rows = evaluate(variants, tests)
-    write_report(rows, d / "results")
-    print((d / "results" / "ablation.md").read_text())
+    out = d / args.out
+    write_report(rows, out)
+    print((out / "ablation.md").read_text())
 
 
 PARITY_TEXTS = [
@@ -275,6 +280,13 @@ def main(argv: list[str] | None = None) -> None:
     e.add_argument("--models", nargs="+", default=list(DENSE))
     e.set_defaults(func=cmd_embed)
     a = sub.add_parser("ablation", help="score every search variant on the test sets")
+    a.add_argument(
+        "--rerank",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="include the cross-encoder variant (slow on CPU)",
+    )
+    a.add_argument("--out", default="results", help="output folder under the data dir")
     a.set_defaults(func=cmd_ablation)
     x = sub.add_parser("export", help="export ONNX models for the Java server")
     x.add_argument("--models", nargs="+", default=["base", "ft-both"])

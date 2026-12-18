@@ -15,8 +15,8 @@ The project covers the whole path from raw data to a running service:
 ## Results
 
 Fine-tuning `BAAI/bge-small-en-v1.5` (33M parameters) on LLM-written questions and citation
-pairs improves every metric on both test sets. Combining it with keyword search and a reranker
-helps on the question test set but not on the citation test.
+pairs improves every metric on all three tests. Adding keyword search and a reranker on top helps
+on the question test set but not on the citation tests.
 
 ![Recall@10 and nDCG@10 for each search method](results/ablation.png)
 
@@ -45,16 +45,35 @@ papers it cites, using citation links that were kept out of training.
 | hybrid: BM25 + fine-tuned (RRF) | 0.147 | 0.048 | 0.070 |
 | hybrid + cross-encoder reranker | 0.139 | 0.044 | 0.065 |
 
+**Strict citations:** held-out links are sampled per link, so for most of the 1,740 queries above
+the citing paper's title was also a training query (for its other references). The 500 queries
+whose citing paper never appears in training are the clean test:
+
+| method | recall@10 | MRR@10 | nDCG@10 |
+|---|---|---|---|
+| BM25 | 0.147 | 0.049 | 0.072 |
+| embeddings, base model | 0.182 | 0.056 | 0.086 |
+| fine-tuned on questions | 0.178 | 0.059 | 0.087 |
+| fine-tuned on citations | 0.199 | 0.064 | 0.096 |
+| **fine-tuned on both** | **0.205** | **0.067** | **0.099** |
+| hybrid: BM25 + fine-tuned (RRF) | 0.187 | 0.064 | 0.093 |
+
+(The reranker was not run on this subset: it takes about 3 s per query on a laptop CPU. Full
+tables: [results/](results/).)
+
 What the numbers say:
 
 - **Fine-tuning works on both tasks.** MRR goes from 0.868 to 0.916 on the test set (the right
-  paper moves up the list), and nDCG goes from 0.060 to 0.078 on citations, a 30% relative gain.
+  paper moves up the list). On citations nDCG rises 30% (0.060 to 0.078), but part of that comes
+  from titles seen in training; on the strict subset the gain is 15% (0.086 to 0.099).
 - **The two kinds of training data add up.** Questions alone and citations alone each help; the
   model trained on both is best on every dense metric.
-- **Hybrid search and reranking are not free wins.** They give the best test-set scores, but on
-  citations they pull the fine-tuned model down: BM25 and an off-the-shelf MS MARCO reranker know
-  nothing about "which papers does this paper build on". The demo therefore serves hybrid search
-  by default and makes the reranker opt-in.
+- **Hybrid search and reranking are not free wins.** Plain hybrid (BM25 + fine-tuned) scores
+  below the fine-tuned model alone on every test; only hybrid plus the reranker beats it, and only
+  on the question test set. On citations both pull the fine-tuned model down: BM25 and an
+  off-the-shelf MS MARCO reranker know nothing about "which papers does this paper build on".
+  The demo still serves hybrid search, because keyword matching rescues queries that are exact
+  names, acronyms or rare terms, which these tests barely contain. The reranker is opt-in.
 
 Serving on an 8 GB M1 Mac (CPU only): 25–60 ms per query without the reranker, about 3 s with
 it (25 abstracts of ~420 tokens through a cross-encoder). Startup takes 9 s; the first start
@@ -107,6 +126,10 @@ result.
   query describes one specific paper. Differences on 195 queries are a handful of queries, and no
   confidence intervals are reported.
 - Citation prediction from a title alone is a hard, noisy task; low absolute numbers are expected.
+  The held-out links were sampled per link rather than per citing paper, which leaks query titles
+  into training; the strict 500-query subset above corrects for that. A v2 should hold out whole
+  citing papers.
+- The reranker default (off) was chosen by looking at these same test sets.
 - The reranker is used off the shelf (MS MARCO) and was not fine-tuned.
 - The ablation uses exact vector search and `bm25s`; the Java service uses approximate HNSW and
   Lucene's English analyzer (with stemming), so its rankings can differ slightly from the tables.
