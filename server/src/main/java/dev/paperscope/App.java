@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.TreeMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
@@ -33,20 +34,18 @@ public class App {
         var papers = CorpusLoader.papers(corpus);
         var vectorFiles = new LinkedHashMap<String, Path>();
         var encoders = new LinkedHashMap<String, QueryEncoder>();
-        var fingerprint = new StringBuilder(stamp(corpus));
         for (var e : MODELS.entrySet()) {
             Path vec = serve.resolve("vectors-" + e.getValue() + ".f32");
             Path model = serve.resolve("models").resolve(e.getValue());
             if (Files.exists(vec) && Files.exists(model.resolve("model.onnx"))) {
                 vectorFiles.put(e.getKey(), vec);
                 encoders.put(e.getKey(), new Embedder(model));
-                fingerprint.append('\n').append(e.getKey()).append(' ').append(stamp(vec));
             } else {
                 log.warn("model '{}' unavailable: need {} and {}", e.getKey(), vec, model);
             }
         }
         if (vectorFiles.isEmpty()) throw new IllegalStateException("no models available under " + serve);
-        var index = SearchIndex.openOrBuild(serve.resolve("index"), fingerprint.toString(), papers, () -> {
+        var index = SearchIndex.openOrBuild(serve.resolve("index"), fingerprint(corpus, vectorFiles), papers, () -> {
             log.info("building the search index (first start only, about a minute)");
             var vectors = new LinkedHashMap<String, float[][]>();
             for (var e : vectorFiles.entrySet()) vectors.put(e.getKey(), CorpusLoader.vectors(e.getValue(), papers.size()));
@@ -56,6 +55,15 @@ public class App {
         log.info("serving {} papers with models {} after {} ms", index.size(), index.models(),
                 System.currentTimeMillis() - t0);
         return new SearchService(index, encoders, reranker);
+    }
+
+    /** Identifies the index inputs; models are sorted because map iteration order varies by run. */
+    static String fingerprint(Path corpus, Map<String, Path> vectorFiles) throws IOException {
+        var sb = new StringBuilder(stamp(corpus));
+        for (var e : new TreeMap<>(vectorFiles).entrySet()) {
+            sb.append('\n').append(e.getKey()).append(' ').append(stamp(e.getValue()));
+        }
+        return sb.toString();
     }
 
     private static String stamp(Path file) throws IOException {
