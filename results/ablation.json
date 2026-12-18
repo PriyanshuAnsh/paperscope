@@ -1,0 +1,114 @@
+[
+  {
+    "variant": "BM25",
+    "test": "test set",
+    "n": 195,
+    "recall@10": 0.9333,
+    "mrr@10": 0.8396,
+    "ndcg@10": 0.8623
+  },
+  {
+    "variant": "dense: base",
+    "test": "test set",
+    "n": 195,
+    "recall@10": 0.9538,
+    "mrr@10": 0.8681,
+    "ndcg@10": 0.8889
+  },
+  {
+    "variant": "dense: ft-questions",
+    "test": "test set",
+    "n": 195,
+    "recall@10": 0.9692,
+    "mrr@10": 0.8933,
+    "ndcg@10": 0.9127
+  },
+  {
+    "variant": "dense: ft-citations",
+    "test": "test set",
+    "n": 195,
+    "recall@10": 0.9744,
+    "mrr@10": 0.8983,
+    "ndcg@10": 0.9172
+  },
+  {
+    "variant": "dense: ft-both",
+    "test": "test set",
+    "n": 195,
+    "recall@10": 0.9744,
+    "mrr@10": 0.9165,
+    "ndcg@10": 0.931
+  },
+  {
+    "variant": "hybrid (BM25 + best dense, RRF)",
+    "test": "test set",
+    "n": 195,
+    "recall@10": 0.9795,
+    "mrr@10": 0.9028,
+    "ndcg@10": 0.9215
+  },
+  {
+    "variant": "hybrid + reranker",
+    "test": "test set",
+    "n": 195,
+    "recall@10": 0.9846,
+    "mrr@10": 0.926,
+    "ndcg@10": 0.9403
+  },
+  {
+    "variant": "BM25",
+    "test": "held-out citations",
+    "n": 1740,
+    "recall@10": 0.1071,
+    "mrr@10": 0.0366,
+    "ndcg@10": 0.0528
+  },
+  {
+    "variant": "dense: base",
+    "test": "held-out citations",
+    "n": 1740,
+    "recall@10": 0.1267,
+    "mrr@10": 0.0407,
+    "ndcg@10": 0.0601
+  },
+  {
+    "variant": "dense: ft-questions",
+    "test": "held-out citations",
+    "n": 1740,
+    "recall@10": 0.1333,
+    "mrr@10": 0.0435,
+    "ndcg@10": 0.0636
+  },
+  {
+    "variant": "dense: ft-citations",
+    "test": "held-out citations",
+    "n": 1740,
+    "recall@10": 0.1443,
+    "mrr@10": 0.0467,
+    "ndcg@10": 0.0688
+  },
+  {
+    "variant": "dense: ft-both",
+    "test": "held-out citations",
+    "n": 1740,
+    "recall@10": 0.1644,
+    "mrr@10": 0.0534,
+    "ndcg@10": 0.0781
+  },
+  {
+    "variant": "hybrid (BM25 + best dense, RRF)",
+    "test": "held-out citations",
+    "n": 1740,
+    "recall@10": 0.1467,
+    "mrr@10": 0.0482,
+    "ndcg@10": 0.0702
+  },
+  {
+    "variant": "hybrid + reranker",
+    "test": "held-out citations",
+    "n": 1740,
+    "recall@10": 0.139,
+    "mrr@10": 0.044,
+    "ndcg@10": 0.0654
+  }
+]

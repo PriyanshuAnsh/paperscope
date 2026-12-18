@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <entry>
+    <id>http://arxiv.org/abs/2401.01234v2</id>
+    <published>2024-01-02T18:00:00Z</published>
+    <title>Efficient   Attention
+      for Long Contexts</title>
+    <summary>  We propose a method
+  that scales attention.  </summary>
+    <author><name>Ada Lovelace</name></author>
+    <author><name>Alan Turing</name></author>
+    <arxiv:primary_category term="cs.LG"/>
+    <category term="cs.LG"/>
+    <category term="cs.CL"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.05678v1</id>
+    <published>2024-01-03T10:00:00Z</published>
+    <title>Second Paper</title>
+    <summary>Abstract two.</summary>
+    <author><name>Grace Hopper</name></author>
+    <category term="stat.ML"/>
+  </entry>
+</feed>

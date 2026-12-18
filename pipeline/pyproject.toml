@@ -2,10 +2,18 @@
 name = "paperscope"
 version = "0.1.0"
 description = "Offline ML pipeline for paperscope: data, question generation, fine-tuning, evaluation, export"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
+    "accelerate>=1.16.0",
+    "bm25s>=0.3.17",
+    "datasets>=5.2.0",
     "httpx>=0.28",
+    "matplotlib>=3.11.2",
     "numpy>=2.2",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "onnxscript>=0.7.2",
+    "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]
@@ -23,7 +31,7 @@ markers = ["slow: trains or downloads real models"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py313"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
