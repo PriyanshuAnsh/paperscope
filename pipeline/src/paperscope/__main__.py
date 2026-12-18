@@ -170,7 +170,7 @@ def cmd_ablation(args) -> None:
     d = data_dir()
     papers = load_papers(d / "papers.jsonl")
     by_id = {p.id: p for p in papers}
-    tests = {"hand-checked": load_testset(d / "testset.jsonl", by_id)}
+    tests = {"test set": load_testset(d / "testset.jsonl", by_id)}
     held = Splits.load(d / "splits.json").heldout_citations
     if held:
         tests["held-out citations"] = citation_tests(held, {p.id: p.title for p in papers})
